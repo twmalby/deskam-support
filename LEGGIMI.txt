@@ -1,0 +1,53 @@
+PROGETTO: VBSimpleCNC - Interfaccia semplificata per controller DeskWinAPI
+============================================================================
+
+COSA CONTIENE QUESTA CARTELLA
+------------------------------
+- VBSimpleCNC.vbp        -> progetto VB6, apri questo file per primo
+- Main.frm                -> il form/interfaccia semplificata (nuovo)
+- DeskWinNCController.bas -> modulo di comunicazione col controller (invariato,
+                              copiato dal progetto originale VBDeskWinNCTest)
+- DeskWinAPI.bas          -> dichiarazioni delle funzioni della DLL (invariato)
+- DeskWinAPI.dll          -> la libreria che parla con l'hardware via porta COM
+- DeskCNC.ini             -> file di configurazione macchina (assi, limiti, ecc.)
+
+COME APRIRE ED ESEGUIRE
+------------------------
+1. Copia TUTTA questa cartella sul PC con Windows XP / Windows 7 32-bit
+   dove hai installato VB6.
+2. Apri VBSimpleCNC.vbp con l'IDE di Visual Basic 6.
+3. IMPORTANTE: la DeskWinAPI.dll deve trovarsi nella STESSA cartella
+   dell'eseguibile (o in System32) quando lanci il programma, altrimenti
+   le funzioni Declare Lib "DeskWinAPI" falliscono con errore.
+4. Premi F5 per eseguire in debug, oppure compila con File > Make VBSimpleCNC.exe
+
+COSA FA L'INTERFACCIA 
+------------------------------------------------------
+TENUTO:
+- Connessione/reset al controller (porta COM + modalit&#224; 2nd Gen)
+- Lettura e visualizzazione posizione attuale X/Y/Z/A
+- Jog manuale sui 3 assi principali (X/Y/Z) con distanza e velocit&#224; impostabili
+- Homing di tutti gli assi con un pulsante
+- Esecuzione di una riga di G-code
+- Stop di emergenza e ripristino
+
+RIMOSSO per semplificare (presente nella demo originale se ti serve reintrodurlo):
+- Jog asse A
+- Controllo RPM mandrino e "chase encoder"
+- Lettura input digitali
+- Impostazione manuale dell'accelerazione
+- Override feed rate
+- Uscite digitali (output)
+
+NOTE IMPORTANTI
+-----------------
+- Il numero di porta COM va inserito come intero (es. "1" per COM1), non
+  come stringa "COM1".
+- Il pulsante HOME qui homing gli assi X, Y, Z in sequenza (0,1,2). Se il tuo
+  DeskCNC.ini usa anche l'asse A (AXIS_3), aggiungi Axis=3 al ciclo For nel
+  codice di btnHome_Click se vuoi includerlo.
+- Se il controller non risponde dopo "Connetti/Reset", verifica:
+  1) che la porta COM impostata corrisponda a quella reale usata dall'hardware
+  2) che il cavo seriale sia collegato e il dispositivo acceso
+  3) che nessun altro programma (es. DeskCNC originale) stia gi&#224; usando
+     la stessa porta COM contemporaneamente
